@@ -81,5 +81,5 @@ The other lesson is about where the facts live. Keeping them in tools and leavin
 - **Or get a call:** open https://__________/?key=__________, choose *Call me*, enter your number in international format and the access code `__________`.
 - **No phone handy?** On the same dashboard, use the *Simulator* tab. It runs the same agent over the same WebSocket protocol Twilio uses.
 - Things to try: "Someone called from my bank, I gave the OTP and 18,000 rupees went", "A CBI officer says my parcel had drugs and I'm under digital arrest", or "I'm not sure if this was a scam…". Interrupt it mid-sentence. Press 0.
-- Repository: https://github.com/__________/goldenhour (MIT)
+- Repository: https://github.com/sagarrana217/goldenhour (MIT)
 - Demo video: https://youtu.be/__________
