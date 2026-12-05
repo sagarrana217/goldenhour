@@ -11,7 +11,8 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "sim": "node scripts/sim.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "build:web": "node scripts/build-web.js"
   },
   "license": "MIT",
   "author": "Sagar Rana",
