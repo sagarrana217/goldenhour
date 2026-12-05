@@ -48,6 +48,10 @@ flowchart LR
 
 More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Try it in your browser
+
+**Live demo: https://loopzr.com/goldenhour/**. Use the Simulator tab. That page runs the real call logic (`CallSession`, tools, playbooks, scam checks) entirely in your browser with the offline rule-based brain, so it needs no server, phone or API key. `npm run build:web` builds it as a static `dist-web/` folder you can upload to any web host. Real phone calls need the Node server below.
+
 ## Try it in two minutes (no accounts needed)
 
 You need Node.js 22.13 or newer (SQLite is built in, so there's nothing native to compile).
