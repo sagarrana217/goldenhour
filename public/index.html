@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoldenHour · Responder console</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" class="logo">
+      <div>
+        <h1>GoldenHour</h1>
+        <p>Voice first response for cyber fraud victims</p>
+      </div>
+    </div>
+    <div class="dial" id="dial" hidden>
+      <span>Call the line</span>
+      <strong id="dial-number"></strong>
+    </div>
+    <div class="stats">
+      <div><strong id="st-total">0</strong><span>cases</span></div>
+      <div><strong id="st-active">0</strong><span>live now</span></div>
+      <div><strong id="st-money">0</strong><span>money at risk</span></div>
+      <div><strong id="st-sms">0</strong><span>SMS sent</span></div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel cases">
+      <h2>Cases</h2>
+      <ul id="case-list" class="case-list"></ul>
+      <p id="no-cases" class="muted">No calls yet. Dial the number or use the simulator.</p>
+    </section>
+
+    <section class="panel detail">
+      <div id="empty-detail" class="muted center">Select a case to see the live transcript.</div>
+      <div id="detail" hidden>
+        <div class="case-head">
+          <div>
+            <h2 id="d-title"></h2>
+            <p class="muted" id="d-sub"></p>
+          </div>
+          <span id="d-sev" class="badge"></span>
+        </div>
+        <dl class="facts" id="d-facts"></dl>
+        <h3>Containment steps</h3>
+        <ol id="d-steps" class="steps"></ol>
+        <h3>Transcript</h3>
+        <div id="d-transcript" class="transcript"></div>
+      </div>
+    </section>
+
+    <section class="panel try">
+      <div class="tabs">
+        <button class="tab active" data-tab="sim">Simulator</button>
+        <button class="tab" data-tab="callme">Call me</button>
+      </div>
+
+      <div id="tab-sim" class="tabbody">
+        <p class="muted small">Talks to the agent over the same WebSocket protocol Twilio Conversation Relay uses. Type what a caller would say.</p>
+        <div class="row">
+          <button id="sim-start" class="primary">Start call</button>
+          <button id="sim-stop" disabled>Hang up</button>
+        </div>
+        <label class="check"><input type="checkbox" id="sim-demo"> Offline demo brain (no LLM)</label>
+        <label class="check"><input type="checkbox" id="sim-tts"> Read replies aloud</label>
+        <div id="sim-log" class="simlog"></div>
+        <form id="sim-form" class="simform">
+          <input id="sim-input" autocomplete="off" placeholder="e.g. I just lost 25,000 rupees on UPI" disabled>
+          <button id="sim-mic" type="button" title="Speak" disabled>🎤</button>
+          <button type="submit" disabled id="sim-send">Send</button>
+        </form>
+        <div class="keypad">
+          <button data-dtmf="1" disabled>1 done</button>
+          <button data-dtmf="2" disabled>2 Hindi</button>
+          <button data-dtmf="3" disabled>3 later</button>
+          <button data-dtmf="0" disabled>0 person</button>
+          <button id="sim-interrupt" disabled>Interrupt</button>
+        </div>
+      </div>
+
+      <div id="tab-callme" class="tabbody" hidden>
+        <p class="muted small">GoldenHour will ring your phone and start a real call. Use the access code from the testing instructions.</p>
+        <form id="callme-form" class="stack">
+          <label>Your phone number<input id="cm-to" placeholder="+919876543210" autocomplete="tel"></label>
+          <label>Access code<input id="cm-code" type="password" autocomplete="off"></label>
+          <button class="primary" type="submit">Call me</button>
+        </form>
+        <p id="cm-status" class="small"></p>
+        <p id="cm-disabled" class="muted small" hidden>Outbound test calls are not configured on this server.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    GoldenHour is an independent AI helper, not a government or bank service. Official help: National Cyber Crime Helpline <strong>1930</strong> · cybercrime.gov.in · Emergency <strong>112</strong>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

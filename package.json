@@ -1,0 +1,22 @@
+{
+  "name": "goldenhour",
+  "version": "1.0.0",
+  "description": "GoldenHour - a bilingual voice first-responder for cyber-fraud victims, built on Twilio Conversation Relay.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "sim": "node scripts/sim.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "author": "Sagar Rana",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "ws": "^8.23.1"
+  }
+}
